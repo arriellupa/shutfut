@@ -26,13 +26,13 @@ tools/preview.py        אריזת דף לקובץ אחד לתצוגה מקדי�
 
 ## העלאה לאוויר
 
-הדומיין רשום בחשבון Cloudflare ומוגדר ב-`wrangler.jsonc` (כולל www שמופנה לכתובת הראשית). אם נרכש גם האיות השני (shotfut), מוסיפים אותו ל-`routes`.
+שני הדומיינים רשומים בחשבון Cloudflare ומוגדרים ב-`wrangler.jsonc`. הכתובת הראשית היא shutfut.com; www.shutfut.com, shotfut.com ו-www.shotfut.com מופנים אליה ב-301, עם אותו נתיב.
 
 1. **GitHub.** מאגר ריק בשם `shutfut`, ודחיפה של התיקייה אליו.
 2. **Cloudflare.** Workers & Pages → Create → Import a repository → `shutfut`.
    - Project name: `shutfut` (חייב להתאים ל-`name` ב-`wrangler.jsonc`)
    - Build command: ריק. Deploy command: `npx wrangler deploy`
-   - בפריסה הראשונה: מסד D1 בשם `shutfut` נוצר לבד, והדומיינים מתחברים עם תעודת SSL.
+   - בפריסה הראשונה: מסד D1 בשם `shutfut` נוצר לבד, וארבע הכתובות מתחברות עם תעודת SSL.
 3. **סודות.** Worker `shutfut` → Settings → Variables and Secrets → Add, מסוג Secret:
    - `ADMIN_PASSWORD` - סיסמת ממשק הניהול. הכניסה אפשרית רק עם הדוא״ל ari@lipka.co.il (`wrangler.jsonc` → `ADMIN_USER`)
    - `RESEND_API_KEY` - אותו מפתח Resend של mypinuibinui

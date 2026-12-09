@@ -12,11 +12,14 @@
     "run_worker_first": true
   },
 
-  // הדומיין (נרכש ב-Cloudflare). מתחבר אוטומטית עם תעודת SSL בפריסה.
-  // www מופנה ב-301 לכתובת הראשית. אם נרכש גם האיות השני, מוסיפים אותו כאן ומשאירים את CANONICAL_HOST כמו שהוא
+  // הדומיינים (נרכשו ב-Cloudflare). מתחברים אוטומטית עם תעודת SSL בפריסה.
+  // הכתובת הראשית היא shutfut.com. כל כתובת אחרת כאן (www, ו-shotfut.com על כל דפיו) מופנית אליה ב-301,
+  // עם אותו נתיב ואותם פרמטרים, לפי CANONICAL_HOST
   "routes": [
     { "pattern": "shutfut.com", "custom_domain": true },
-    { "pattern": "www.shutfut.com", "custom_domain": true }
+    { "pattern": "www.shutfut.com", "custom_domain": true },
+    { "pattern": "shotfut.com", "custom_domain": true },
+    { "pattern": "www.shotfut.com", "custom_domain": true }
   ],
 
   "vars": {
