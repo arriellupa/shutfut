@@ -1,0 +1,39 @@
+// הגדרות פריסה ל-Cloudflare Workers: אתר שותפות רשומה של אליעז דנוס
+{
+  "name": "shutfut",
+  "main": "src/worker.js",
+  "compatibility_date": "2025-09-01",
+
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  },
+
+  // הדומיין (נרכש ב-Cloudflare). מתחבר אוטומטית עם תעודת SSL בפריסה.
+  // www מופנה ב-301 לכתובת הראשית. אם נרכש גם האיות השני, מוסיפים אותו כאן ומשאירים את CANONICAL_HOST כמו שהוא
+  "routes": [
+    { "pattern": "shutfut.com", "custom_domain": true },
+    { "pattern": "www.shutfut.com", "custom_domain": true }
+  ],
+
+  "vars": {
+    // לאן נשלחות הפניות מהטופס (אפשר כמה כתובות, מופרדות בפסיק)
+    "LEAD_TO": "kabala@lipka.co.il",
+    // כתובת השולח: חייבת להיות מדומיין מאומת ב-Resend (כמו באתרים mypinuibinui ו-ragua2)
+    "LEAD_FROM": "שותפות רשומה - אליעז דנוס <leads@noaplate.com>",
+    // הכתובת הראשית (בלי www). משמשת לקישורים הקנוניים, למפת האתר ולהפניה מכל כתובת אחרת
+    "CANONICAL_HOST": "shutfut.com",
+    // הדוא״ל היחיד שמורשה להיכנס לממשק הניהול. הסיסמה נשמרת כ-Secret בשם ADMIN_PASSWORD
+    "ADMIN_USER": "ari@lipka.co.il"
+  },
+
+  // פניות מהטופס. המסד נוצר אוטומטית בפריסה הראשונה
+  "d1_databases": [
+    { "binding": "DB", "database_name": "shutfut" }
+  ],
+
+  "observability": { "enabled": true }
+}

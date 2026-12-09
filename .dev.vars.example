@@ -1,0 +1,7 @@
+# להעתיק לקובץ .dev.vars לפיתוח מקומי בלבד. באתר החי הערכים נשמרים כ-Secrets ב-Cloudflare.
+ADMIN_PASSWORD=change-me
+# הדוא״ל לכניסה מוגדר ב-wrangler.jsonc (ADMIN_USER)
+# בלי מפתח, הפניות נשמרות במסד ולא נשלחות במייל
+RESEND_API_KEY=
+# כותב ליומן במקום לשלוח מייל
+DEV_MAIL_LOG=1

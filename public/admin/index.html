@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ניהול | שותפות רשומה</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/css/site.css">
+<style>
+  body { background: var(--bg); }
+  .adm { max-width: 1040px; margin-inline: auto; padding: 24px max(16px, env(safe-area-inset-right, 0px)) 80px max(16px, env(safe-area-inset-left, 0px)); }
+  .adm__top { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .adm__top img { height: 30px; width: auto; filter: var(--logo-filter); }
+  .adm__top h1 { font-size: 1.4rem; }
+  .adm__top .sp { flex: 1; }
+  .adm__who { color: var(--ink-2); font-size: .92rem; }
+  .login { max-width: 400px; margin: 10vh auto 0; }
+  .login .field + .field { margin-top: 14px; }
+  .pw { position: relative; }
+  .pw input { padding-inline-end: 52px; }
+  .pw button { position: absolute; inset-block: 4px; inset-inline-end: 4px; width: 44px; border: 0; border-radius: 6px; background: transparent; color: var(--ink-2); cursor: pointer; display: grid; place-items: center; }
+  .pw button:hover { background: var(--bg-2); color: var(--ink); }
+  .pw svg { width: 22px; height: 22px; }
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 20px; }
+  .tabs button { font: 600 1rem/1 var(--font-body); padding: 12px 16px; border: 0; background: none; color: var(--ink-2); cursor: pointer; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+  .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+  .bar input[type="search"], .bar select { font: inherit; font-size: .95rem; padding: 9px 12px; min-height: 42px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); }
+  .bar input[type="search"] { flex: 1 1 220px; }
+  .sbtn { font: 600 .92rem/1 var(--font-body); min-height: 42px; padding: 0 14px; border-radius: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+  .sbtn:hover { border-color: var(--ink-2); }
+  .sbtn--danger { color: var(--err); }
+  .sbtn--main { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+  .stats { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 10px 16px; font-size: .95rem; }
+  .stat b { font-size: 1.3rem; font-family: var(--font-display); margin-inline-end: 6px; font-variant-numeric: tabular-nums; }
+  .note-line { font-size: .9rem; color: var(--ink-2); margin-bottom: 14px; }
+  .list { display: grid; gap: 12px; }
+  .msg { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .msg--new { border-inline-start: 5px solid var(--gold); }
+  .msg__head { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: baseline; }
+  .msg__name { font-weight: 700; font-size: 1.1rem; }
+  .msg__date { color: var(--ink-2); font-size: .9rem; }
+  .msg__badges { display: flex; gap: 6px; margin-inline-start: auto; }
+  .msg__contact { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 6px; font-size: .98rem; }
+  .msg__contact a { direction: ltr; unicode-bidi: isolate; }
+  .msg__text { margin-top: 10px; white-space: pre-wrap; color: var(--ink); background: var(--bg); border-radius: 8px; padding: 10px 12px; }
+  .msg__src { margin-top: 8px; font-size: .82rem; color: var(--ink-2); direction: ltr; text-align: right; word-break: break-all; }
+  .msg__foot { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  .msg__foot textarea { flex: 1 1 260px; font: inherit; font-size: .92rem; min-height: 42px; height: 42px; padding: 9px 12px; border: 1.5px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--ink); resize: vertical; }
+  .empty { text-align: center; color: var(--ink-2); padding: 48px 0; }
+  .toast { position: fixed; bottom: 20px; inset-inline: 0; margin: auto; width: max-content; max-width: 90vw; background: var(--band); color: var(--on-band); padding: 10px 18px; border-radius: 999px; font-weight: 600; z-index: 60; }
+  .err { color: var(--err); font-weight: 600; margin-top: 10px; }
+  /* שיווק בגוגל */
+  .mk { display: grid; gap: 18px; }
+  .mk__card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .mk__card h2 { font-size: 1.2rem; margin-bottom: 6px; }
+  .mk__card > p { color: var(--ink-2); font-size: .95rem; margin-bottom: 14px; }
+  .mk__grid { display: grid; gap: 14px; }
+  @media (min-width: 720px) { .mk__grid { grid-template-columns: 1fr 1fr; } }
+  .mk__grid .field input { direction: ltr; text-align: left; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .95rem; }
+  .field .hint { display: block; font-size: .82rem; color: var(--ink-2); margin-top: 4px; }
+  .field.bad input { border-color: var(--err); }
+  .copyrow { display: flex; gap: 8px; align-items: stretch; flex-wrap: wrap; }
+  .copyrow code { flex: 1 1 260px; direction: ltr; text-align: left; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; font-size: .88rem; word-break: break-all; }
+  .copyrow + .copyrow { margin-top: 8px; }
+  .srcs { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .srcs th, .srcs td { text-align: right; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+  .srcs td.n { font-variant-numeric: tabular-nums; width: 90px; }
+  .steps-list { margin: 0; padding-inline-start: 1.2em; color: var(--ink-2); font-size: .95rem; }
+  .steps-list li + li { margin-top: 6px; }
+</style>
+</head>
+<body>
+<main class="adm">
+
+  <section id="login" class="login card" hidden>
+    <img src="/assets/img/logo.png" alt="אליעז דנוס, משרד עורכי דין" style="height:34px;width:auto;filter:var(--logo-filter);margin-bottom:18px">
+    <h1 style="font-size:1.5rem;margin-bottom:6px">כניסה לניהול</h1>
+    <p style="color:var(--ink-2);margin-bottom:18px">אתר שותפות רשומה</p>
+    <form id="login-form">
+      <div class="field">
+        <label for="user">דוא״ל</label>
+        <input id="user" type="email" autocomplete="username" inputmode="email" autocapitalize="off" spellcheck="false" required dir="ltr">
+      </div>
+      <div class="field">
+        <label for="pw">סיסמה</label>
+        <div class="pw">
+          <input id="pw" type="password" autocomplete="current-password" required dir="ltr">
+          <button type="button" id="pw-eye" aria-label="הצגת הסיסמה" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn btn--gold" type="submit" style="width:100%;margin-top:18px">כניסה</button>
+      <p id="login-err" class="err" hidden></p>
+    </form>
+  </section>
+
+  <section id="app" hidden>
+    <div class="adm__top">
+      <img src="/assets/img/logo.png" alt="">
+      <h1>ניהול האתר</h1>
+      <span class="sp"></span>
+      <span class="adm__who" id="who"></span>
+      <a class="sbtn" href="/" target="_blank" rel="noopener">לאתר</a>
+      <button class="sbtn" id="logout" type="button">יציאה</button>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-leads" aria-selected="true" aria-controls="panel-leads">פניות</button>
+      <button type="button" role="tab" id="tab-mk" aria-selected="false" aria-controls="panel-mk">שיווק בגוגל</button>
+    </div>
+
+    <!-- פניות -->
+    <div id="panel-leads" role="tabpanel" aria-labelledby="tab-leads">
+      <div class="stats">
+        <div class="stat"><b id="n-all">0</b>פניות</div>
+        <div class="stat"><b id="n-new">0</b>חדשות</div>
+        <div class="stat"><b id="n-week">0</b>ב-7 הימים האחרונים</div>
+        <div class="stat"><b id="n-ads">0</b>מ-Google Ads</div>
+      </div>
+      <p class="note-line" id="mail-to"></p>
+
+      <div class="bar">
+        <input type="search" id="q" placeholder="חיפוש לפי שם, טלפון, מייל, עסק או תוכן" aria-label="חיפוש">
+        <select id="filter" aria-label="סינון">
+          <option value="all">הכול</option>
+          <option value="new">חדשות</option>
+          <option value="handled">טופלו</option>
+          <option value="ads">מ-Google Ads</option>
+        </select>
+        <button class="sbtn" id="refresh" type="button">רענון</button>
+        <a class="sbtn" href="/api/admin/export.csv">ייצוא לאקסל</a>
+        <button class="sbtn" id="mail-test" type="button">בדיקת מייל</button>
+      </div>
+
+      <div class="list" id="list" aria-live="polite"></div>
+    </div>
+
+    <!-- שיווק בגוגל -->
+    <div id="panel-mk" role="tabpanel" aria-labelledby="tab-mk" hidden>
+      <div class="mk">
+
+        <div class="mk__card">
+          <h2>מאיפה הגיעו הפניות</h2>
+          <p>לפי פרמטרי הקמפיין בכתובת. פנייה עם gclid הגיעה ממודעה ב-Google Ads.</p>
+          <table class="srcs">
+            <thead><tr><th>מקור / קמפיין</th><th>פניות</th></tr></thead>
+            <tbody id="src-rows"></tbody>
+          </table>
+        </div>
+
+        <div class="mk__card">
+          <h2>כתובות יעד למודעות</h2>
+          <p>להדביק ב-Google Ads כ"כתובת הסופית" של המודעה. כשתיוג אוטומטי מופעל בחשבון, גוגל מוסיף gclid לבד.</p>
+          <div class="copyrow"><code id="url-he"></code><button class="sbtn js-copy" type="button" data-target="url-he">העתקה</button></div>
+        </div>
+
+        <form class="mk__card" id="settings-form" novalidate>
+          <h2>חיבור לכלים של גוגל</h2>
+          <p>מה שנשמר כאן נכנס לכל דפי האתר תוך דקה, בלי לשנות קוד. שדה ריק פשוט לא נטען.</p>
+          <div class="mk__grid">
+            <div class="field"><label for="s-google_ads_id">Google Ads: מזהה חשבון</label><input id="s-google_ads_id" name="google_ads_id" placeholder="AW-123456789"><span class="hint">כלים ← המרות ← תג Google. מתחיל ב-AW-</span></div>
+            <div class="field"><label for="s-google_ads_lead_label">Google Ads: תווית המרה לפנייה מהטופס</label><input id="s-google_ads_lead_label" name="google_ads_lead_label" placeholder="AbCdEfGhIjK"><span class="hint">מה שמופיע אחרי הלוכסן ב-send_to של ההמרה</span></div>
+            <div class="field"><label for="s-google_ads_call_label">Google Ads: תווית המרה לחיוג ולמייל <span class="opt">(רשות)</span></label><input id="s-google_ads_call_label" name="google_ads_call_label" placeholder="LmNoPqRsTuV"><span class="hint">המרה נפרדת ללחיצה על הטלפון או על כתובת המייל</span></div>
+            <div class="field"><label for="s-ga4_id">Google Analytics 4: מזהה מדידה <span class="opt">(רשות)</span></label><input id="s-ga4_id" name="ga4_id" placeholder="G-XXXXXXXXXX"></div>
+            <div class="field"><label for="s-gtm_id">Google Tag Manager <span class="opt">(רשות)</span></label><input id="s-gtm_id" name="gtm_id" placeholder="GTM-XXXXXXX"><span class="hint">רק אם משתמשים ב-Tag Manager במקום התגים שלמעלה</span></div>
+            <div class="field"><label for="s-google_site_verification">Search Console: קוד אימות <span class="opt">(רשות)</span></label><input id="s-google_site_verification" name="google_site_verification" placeholder="abc123..."><span class="hint">רק הערך של content מתוך תג ה-meta. אפשר גם לאמת דרך DNS ב-Cloudflare</span></div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap">
+            <button class="sbtn sbtn--main" type="submit">שמירה</button>
+            <span id="settings-msg" class="note-line" style="margin:0"></span>
+          </div>
+        </form>
+
+        <div class="mk__card">
+          <h2>צעדים להתחלת קמפיין</h2>
+          <ol class="steps-list">
+            <li>Search Console: להוסיף את הדומיין, לאמת, ולשלוח את מפת האתר: <code id="sitemap-url" dir="ltr"></code></li>
+            <li>Google Ads: ליצור המרה מסוג "ליד" לאתר, ולהדביק כאן את המזהה והתווית.</li>
+            <li>להפעיל תיוג אוטומטי (Auto-tagging) בהגדרות החשבון, כדי שכל פנייה תסומן כ"מ-Google Ads".</li>
+            <li>ליצור קמפיין חיפוש עם כתובת היעד שלמעלה. מילות מפתח לדוגמה: רישום שותפות, שותפות רשומה, רשם השותפויות, מכתב רשות התאגידים שותפות.</li>
+            <li>אחרי פנייה ראשונה מהמודעה, לוודא כאן שהיא מופיעה כ"מ-Google Ads" ושההמרה נרשמה בחשבון.</li>
+          </ol>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var all = [], siteUrl = location.origin;
+
+  function toast(t) {
+    var el = $('toast'); el.textContent = t; el.hidden = false;
+    clearTimeout(toast.t); toast.t = setTimeout(function () { el.hidden = true; }, 2600);
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function when(iso) { try { return new Date(iso).toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem', dateStyle: 'short', timeStyle: 'short' }); } catch (e) { return iso; } }
+  function wa(phone) {
+    var d = String(phone || '').replace(/[^\d+]/g, '');
+    if (d.indexOf('+') === 0) d = d.slice(1); else if (d.indexOf('0') === 0) d = '972' + d.slice(1);
+    return d ? 'https://wa.me/' + d : '';
+  }
+  function srcOf(m) {
+    var o = {};
+    String(m.source || '').split(' | ').forEach(function (p) { var i = p.indexOf('='); if (i > 0) o[p.slice(0, i)] = p.slice(i + 1); });
+    return o;
+  }
+  function fromAds(m) { var s = srcOf(m); return !!s.gclid || (s.utm_source === 'google' && /cpc|ppc|paid/.test(s.utm_medium || '')); }
+  function api(path, opts) {
+    return fetch('/api/admin' + path, Object.assign({ credentials: 'same-origin', headers: { 'Content-Type': 'application/json' } }, opts || {}))
+      .then(function (r) { return r.json().catch(function () { return { ok: false }; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+
+  /* עין להצגת הסיסמה */
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYE_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.2 6.3C3.6 8 2 12 2 12s3.6 7 10 7c1.8 0 3.4-.5 4.7-1.3"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  $('pw-eye').addEventListener('click', function () {
+    var pw = $('pw'), show = pw.type === 'password';
+    pw.type = show ? 'text' : 'password';
+    this.setAttribute('aria-pressed', String(show));
+    this.setAttribute('aria-label', show ? 'הסתרת הסיסמה' : 'הצגת הסיסמה');
+    this.innerHTML = show ? EYE_OFF : EYE;
+    pw.focus();
+  });
+
+  $('login-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('login-err').hidden = true;
+    api('/login', { method: 'POST', body: JSON.stringify({ username: $('user').value, password: $('pw').value }) }).then(function (j) {
+      if (j.ok) { $('pw').value = ''; load(); loadSettings(); }
+      else { $('login-err').textContent = j.error || 'שגיאה בהתחברות'; $('login-err').hidden = false; }
+    });
+  });
+
+  $('logout').addEventListener('click', function () { api('/logout', { method: 'POST' }).then(showLogin); });
+  $('refresh').addEventListener('click', function () { load(true); });
+  $('q').addEventListener('input', render);
+  $('filter').addEventListener('change', render);
+  $('mail-test').addEventListener('click', function () {
+    var b = this; b.disabled = true;
+    api('/mail-test', { method: 'POST' }).then(function (j) {
+      b.disabled = false;
+      toast(j.ok ? 'נשלח מייל בדיקה אל ' + j.to : 'השליחה נכשלה: ' + (j.error || 'שגיאה'));
+    });
+  });
+
+  /* לשוניות */
+  function showTab(name) {
+    var leads = name === 'leads';
+    $('tab-leads').setAttribute('aria-selected', String(leads));
+    $('tab-mk').setAttribute('aria-selected', String(!leads));
+    $('panel-leads').hidden = !leads;
+    $('panel-mk').hidden = leads;
+    try { sessionStorage.setItem('ypk_tab', name); } catch (e) { /* בלי אחסון */ }
+  }
+  $('tab-leads').addEventListener('click', function () { showTab('leads'); });
+  $('tab-mk').addEventListener('click', function () { showTab('mk'); });
+  try { if (sessionStorage.getItem('ypk_tab') === 'mk') showTab('mk'); } catch (e) { /* בלי אחסון */ }
+
+  function showLogin() { $('app').hidden = true; $('login').hidden = false; $('user').focus(); }
+
+  function load(manual) {
+    api('/messages').then(function (j) {
+      if (j._status === 401) return showLogin();
+      if (!j.ok) { toast(j.error || 'שגיאה בטעינה'); return; }
+      all = j.messages || [];
+      siteUrl = j.siteUrl || siteUrl;
+      $('login').hidden = true; $('app').hidden = false;
+      $('who').textContent = 'מחובר: ' + j.user;
+      $('mail-to').textContent = j.mailTo ? 'כל פנייה חדשה נשלחת גם למייל: ' + j.mailTo : 'לא הוגדרה כתובת מייל לפניות (LEAD_TO)';
+      render(); renderSources(); renderUrls();
+      if (manual) toast('עודכן');
+    });
+  }
+
+  function render() {
+    var q = $('q').value.trim().toLowerCase(), f = $('filter').value;
+    var weekAgo = Date.now() - 7 * 864e5;
+    $('n-all').textContent = all.length;
+    $('n-new').textContent = all.filter(function (m) { return m.status !== 'handled'; }).length;
+    $('n-week').textContent = all.filter(function (m) { return new Date(m.created_at).getTime() > weekAgo; }).length;
+    $('n-ads').textContent = all.filter(fromAds).length;
+
+    var rows = all.filter(function (m) {
+      if (f === 'new' && m.status === 'handled') return false;
+      if (f === 'handled' && m.status !== 'handled') return false;
+      if (f === 'ads' && !fromAds(m)) return false;
+      if (!q) return true;
+      return [m.name, m.phone, m.email, m.business, m.topic, m.message, m.note].join(' ').toLowerCase().indexOf(q) > -1;
+    });
+
+    if (!rows.length) { $('list').innerHTML = '<p class="empty">' + (all.length ? 'אין פניות שמתאימות לחיפוש' : 'עדיין אין פניות. כשמישהו ישאיר פרטים באתר, הפנייה תופיע כאן ותישלח גם במייל.') + '</p>'; return; }
+
+    $('list').innerHTML = rows.map(function (m) {
+      var isNew = m.status !== 'handled';
+      var w = wa(m.phone);
+      return '<article class="msg' + (isNew ? ' msg--new' : '') + '" data-id="' + m.id + '">' +
+        '<div class="msg__head"><span class="msg__name">' + esc(m.name) + '</span><span class="msg__date">' + esc(when(m.created_at)) + '</span>' +
+          '<span class="msg__badges">' +
+            '<span class="tag' + (isNew ? '' : ' tag--muted') + '">' + (isNew ? 'חדשה' : 'טופלה') + '</span>' +
+            (fromAds(m) ? '<span class="tag">Google Ads</span>' : '') +
+            (m.topic ? '<span class="tag tag--muted">' + esc(m.topic) + '</span>' : '') +
+            (m.mailed ? '' : '<span class="tag tag--muted" title="המייל לא נשלח, הפנייה שמורה כאן">בלי מייל</span>') +
+          '</span></div>' +
+        '<div class="msg__contact">' +
+          (m.phone ? '<a href="tel:' + esc(m.phone) + '">' + esc(m.phone) + '</a>' : '') +
+          (w ? '<a href="' + w + '" target="_blank" rel="noopener">וואטסאפ</a>' : '') +
+          (m.email ? '<a href="mailto:' + esc(m.email) + '">' + esc(m.email) + '</a>' : '') +
+          (m.business ? '<span>' + esc(m.business) + '</span>' : '') +
+        '</div>' +
+        (m.message ? '<div class="msg__text">' + esc(m.message) + '</div>' : '') +
+        (m.source ? '<div class="msg__src">' + esc(m.source) + '</div>' : '') +
+        '<div class="msg__foot">' +
+          '<textarea class="js-note" placeholder="הערה פנימית (נשמרת אוטומטית)" aria-label="הערה פנימית">' + esc(m.note) + '</textarea>' +
+          '<button class="sbtn js-status" type="button">' + (isNew ? 'סימון כטופלה' : 'החזרה לחדשה') + '</button>' +
+          '<button class="sbtn sbtn--danger js-del" type="button">מחיקה</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function renderSources() {
+    var counts = {};
+    all.forEach(function (m) {
+      var s = srcOf(m);
+      var key = fromAds(m) ? 'Google Ads' + (s.utm_campaign ? ' · ' + s.utm_campaign : '')
+        : s.utm_source ? s.utm_source + (s.utm_campaign ? ' · ' + s.utm_campaign : '')
+        : 'ישיר / חיפוש אורגני';
+      counts[key] = (counts[key] || 0) + 1;
+    });
+    var keys = Object.keys(counts).sort(function (a, b) { return counts[b] - counts[a]; });
+    $('src-rows').innerHTML = keys.length
+      ? keys.map(function (k) { return '<tr><td>' + esc(k) + '</td><td class="n">' + counts[k] + '</td></tr>'; }).join('')
+      : '<tr><td colspan="2" style="color:var(--ink-2)">עדיין אין פניות</td></tr>';
+  }
+
+  function renderUrls() {
+    $('url-he').textContent = siteUrl + '/?utm_source=google&utm_medium=cpc&utm_campaign=shutfut';
+    $('sitemap-url').textContent = siteUrl + '/sitemap.xml';
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.js-copy'); if (!b) return;
+    var text = $(b.dataset.target).textContent;
+    navigator.clipboard.writeText(text).then(function () { toast('הועתק'); }, function () {
+      var r = document.createRange(); r.selectNodeContents($(b.dataset.target));
+      var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); toast('מסומן, אפשר להעתיק');
+    });
+  });
+
+  /* הגדרות גוגל */
+  var LABELS = { google_ads_id: 'מזהה Google Ads (AW-…)', google_ads_lead_label: 'תווית ההמרה לטופס', google_ads_call_label: 'תווית ההמרה לחיוג', ga4_id: 'מזהה Analytics (G-…)', gtm_id: 'מזהה Tag Manager (GTM-…)', google_site_verification: 'קוד האימות' };
+  function loadSettings() {
+    api('/settings').then(function (j) {
+      if (!j.ok) return;
+      Object.keys(j.settings).forEach(function (k) { var el = $('s-' + k); if (el) el.value = j.settings[k] || ''; });
+    });
+  }
+  $('settings-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var body = {};
+    Array.prototype.forEach.call(this.querySelectorAll('input[name]'), function (el) { body[el.name] = el.value.trim(); el.closest('.field').classList.remove('bad'); });
+    $('settings-msg').textContent = '';
+    api('/settings', { method: 'POST', body: JSON.stringify(body) }).then(function (j) {
+      if (j.ok) { $('settings-msg').textContent = 'נשמר. השינוי ייכנס לאתר תוך דקה.'; toast('נשמר'); return; }
+      if (j.fields) {
+        j.fields.forEach(function (k) { var el = $('s-' + k); if (el) el.closest('.field').classList.add('bad'); });
+        $('settings-msg').textContent = 'לא נשמר: הפורמט לא תקין ב' + j.fields.map(function (k) { return LABELS[k]; }).join(', ') + '.';
+      } else $('settings-msg').textContent = 'שגיאה בשמירה';
+    });
+  });
+
+  $('list').addEventListener('click', function (e) {
+    var card = e.target.closest('.msg'); if (!card) return;
+    var id = Number(card.dataset.id);
+    var m = all.find(function (x) { return x.id === id; });
+    if (e.target.closest('.js-status')) {
+      var next = m.status === 'handled' ? 'new' : 'handled';
+      api('/messages/' + id, { method: 'POST', body: JSON.stringify({ status: next }) }).then(function (j) {
+        if (j.ok) { m.status = next; render(); } else toast('שגיאה בעדכון');
+      });
+    }
+    if (e.target.closest('.js-del')) {
+      if (!confirm('למחוק את הפנייה של ' + m.name + '? אי אפשר לבטל.')) return;
+      api('/messages/' + id, { method: 'DELETE' }).then(function (j) {
+        if (j.ok) { all = all.filter(function (x) { return x.id !== id; }); render(); renderSources(); toast('נמחקה'); } else toast('שגיאה במחיקה');
+      });
+    }
+  });
+  $('list').addEventListener('change', function (e) {
+    if (!e.target.classList.contains('js-note')) return;
+    var id = Number(e.target.closest('.msg').dataset.id), note = e.target.value;
+    api('/messages/' + id, { method: 'POST', body: JSON.stringify({ note: note }) }).then(function (j) {
+      if (j.ok) { all.find(function (x) { return x.id === id; }).note = note; toast('ההערה נשמרה'); } else toast('שגיאה בשמירה');
+    });
+  });
+
+  load();
+  loadSettings();
+  setInterval(function () { if (!$('app').hidden && !document.hidden) load(); }, 60000);
+})();
+</script>
+</body>
+</html>
